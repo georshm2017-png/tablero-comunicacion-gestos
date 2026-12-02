@@ -1,5 +1,3 @@
-#Paso 1 - importar las librerias correspondientes y descargar el modelo
-!pip install -q mediapipe gradio opencv-python-headless pandas numpy pillow
 
 import os
 import urllib.request
@@ -497,5 +495,8 @@ with gr.Blocks(title="Tablero de Comunicación - Proyecto 9", theme=gr.themes.So
     btn_deshacer.click(fn=estado.deshacer_ultima_frase, outputs=estado_accion)
     btn_metricas.click(fn=estado.generar_reporte_datos, outputs=[tabla_df, archivo_json, resumen_analisis])
 
+import os
+
 if __name__ == "__main__":
-    demo.launch(share=True)
+    puerto = int(os.environ.get("PORT", 7860))
+    demo.launch(server_name="0.0.0.0", server_port=puerto)
